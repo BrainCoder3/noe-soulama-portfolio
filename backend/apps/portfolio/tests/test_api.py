@@ -177,7 +177,8 @@ class ArticleTests(SeededTestCase):
     def test_every_article_states_its_limits(self):
         for article in self.client.get(f"{API}/articles/").json():
             headings = [b["text"]["en"] for b in article["blocks"] if b["type"] == "h2"]
-            self.assertIn("What this does not show", headings, article["slug"])
+            # articles follow a paper layout: a numbered "N. Limitations" section is required
+            self.assertTrue(any(h.endswith("Limitations") for h in headings), article["slug"])
 
     def test_article_figures_exist(self):
         from pathlib import Path
